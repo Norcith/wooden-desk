@@ -7,21 +7,55 @@
     <title>Online desk simulator 2026</title>
 </head>
 <body>
+    <div class="scaler">
     <div class="stage">
-        <div class="drawer" id="website-drawer"><p>a note for you</p></div>
-        <div class="drawer" id="games-drawer"><p>a special place</p></div>
-        <div class="drawer" id="sleep-drawer"><p>a bad sleep schedule</p></div>
-        <div class="drawer" id="school-drawer"><p>a </p></div>
-        <div class="drawer" id="music-drawer"><p>our song</p></div>
+        <div class="drawer" id="website-drawer">
+            <p>i built this website for <a href="https://advent.hackclub.com">Hack Club advent</a>. I picked random images. Because, well, why not</p>
+        </div>
+
+        <div class="drawer" id="drawing-drawer">
+            <h2>Funny picture I took while at the theater with friends</h2>
+            <img src="./assets/pfp.png">
+            
+        </div>
+
+        <div class="drawer" id="song-drawer">
+            <h2>Song</h2>
+            <div class="song-row">
+                <iframe src="https://open.spotify.com/embed/track/0VjIjW4GlUZAMYd2vXMi3b?utm_source=generator" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="drawer" id="list-drawer">
+            <h2>10 things i love about you</h2>
+            <ul>
+                <li>your kindness</li>
+                <li>your sense of humor</li>
+                <li>the way you listen</li>
+                <li>your honesty</li>
+                <li>your thoughtfulness</li>
+                <li>your curiosity</li>
+                <li>your warmth</li>
+                <li>your patience</li>
+                <li>the joy you bring to ordinary moments</li>
+                <li>how much you care for the people around you</li>
+            </ul>
+        </div>
+
+        <div class="drawer" id="map-drawer">
+            <h2>Where I used to go every day before I moved out of Paris</h2>
+            <iframe src="https://www.google.com/maps?q=Canal+St/Martin&output=embed" height="320" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
 
         <div class="desk">
             <div class="object" id="website"></div>
-            <div class="object" id="games"></div>
-            <div class="object" id="sleep"></div>
-            <div class="object" id="school"></div>
-            <div class="object" id="music"></div>
+            <div class="object" id="drawing"></div>
+            <div class="object" id="song"></div>
+            <div class="object" id="list"></div>
+            <div class="object" id="map"></div>
             <div class="magnifying-glass"></div>
         </div>
+    </div>
     </div>
     <script src="script.js"></script>
 </body>

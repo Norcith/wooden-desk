@@ -1,34 +1,43 @@
-// 1. grab the glass, the objects and the stage from the page
 const glass = document.querySelector(".magnifying-glass");
 const candies = document.querySelectorAll(".object");
 const stage = document.querySelector(".stage");
+const scaler = document.querySelector(".scaler");
+const desk = document.querySelector(".desk");
 
-// 2. remember where the glass is (x and y)
+
+const maxX = desk.clientWidth - glass.offsetWidth;
+const maxY = desk.clientHeight - glass.offsetHeight;
+
+
+function fit() {
+    const needW = 1100; 
+    const needH = 900;  
+
+    const s = Math.min(1, window.innerWidth / needW, window.innerHeight / needH);
+    scaler.style.transform = "scale(" + s + ")";
+}
+fit();
+window.onresize = fit;
+
 let x = 0;
 let y = 0;
 
-// 3. when a key is pressed...
 document.onkeydown = function (event) {
-    // a. ignore keys that aren't arrows
     if (!event.key.includes("Arrow")) return;
 
-    // b. update: change x and y
     if (event.key === "ArrowUp") y -= 10;
     if (event.key === "ArrowDown") y += 10;
     if (event.key === "ArrowLeft") x -= 10;
     if (event.key === "ArrowRight") x += 10;
 
-    // c. limit: don't let them leave the desk
     if (x < 0) x = 0;
-    if (x > 600) x = 600;
+    if (x > maxX) x = maxX;
     if (y < 0) y = 0;
-    if (y > 300) y = 300;
+    if (y > maxY) y = maxY;
 
-    // d. move: put the glass at the new position
     glass.style.left = x - 10 + "px";
     glass.style.top = y - 10 + "px";
 
-    // e. check: is the glass on an object? zoom it and open its drawer
     stage.className = "stage";
 
     for (const candy of candies) {
